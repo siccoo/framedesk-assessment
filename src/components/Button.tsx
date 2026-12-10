@@ -1,10 +1,10 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { Icon, type IconName } from './Icon';
-import { Spinner } from './Spinner';
-import styles from './Button.module.css';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Icon, type IconName } from "./Icon";
+import { Spinner } from "./Spinner";
+import styles from "./Button.module.css";
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
-type Size = 'sm' | 'md';
+type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Size = "sm" | "md";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
@@ -15,21 +15,39 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'secondary', size = 'md', icon, loading = false, disabled, className, children, type = 'button', ...rest },
-  ref,
-) {
-  return (
-    <button
-      ref={ref}
-      type={type}
-      className={[styles.button, styles[variant], styles[size], className].filter(Boolean).join(' ')}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      {...rest}
-    >
-      {loading ? <Spinner size={14} /> : icon ? <Icon name={icon} size={size === 'sm' ? 14 : 16} /> : null}
-      {children}
-    </button>
-  );
-});
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  function Button(
+    {
+      variant = "secondary",
+      size = "md",
+      icon,
+      loading = false,
+      disabled,
+      className,
+      children,
+      type = "button",
+      ...rest
+    },
+    ref,
+  ) {
+    return (
+      <button
+        ref={ref}
+        type={type}
+        className={[styles.button, styles[variant], styles[size], className]
+          .filter(Boolean)
+          .join(" ")}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        {...rest}
+      >
+        {loading ? (
+          <Spinner size={14} />
+        ) : icon ? (
+          <Icon name={icon} size={size === "sm" ? 14 : 16} />
+        ) : null}
+        {children}
+      </button>
+    );
+  },
+);

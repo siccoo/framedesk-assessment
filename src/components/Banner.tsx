@@ -1,10 +1,15 @@
-import type { ReactNode } from 'react';
-import { Icon, type IconName } from './Icon';
-import styles from './Banner.module.css';
+import type { ReactNode } from "react";
+import { Icon, type IconName } from "./Icon";
+import styles from "./Banner.module.css";
 
-type BannerTone = 'info' | 'warning' | 'error' | 'success';
+type BannerTone = "info" | "warning" | "error" | "success";
 
-const ICONS: Record<BannerTone, IconName> = { info: 'info', warning: 'alert', error: 'alert', success: 'check' };
+const ICONS: Record<BannerTone, IconName> = {
+  info: "info",
+  warning: "alert",
+  error: "alert",
+  success: "check",
+};
 
 interface BannerProps {
   tone?: BannerTone;
@@ -15,8 +20,14 @@ interface BannerProps {
   live?: boolean;
 }
 
-export function Banner({ tone = 'info', title, children, actions, live = true }: BannerProps) {
-  const role = !live ? undefined : tone === 'error' ? 'alert' : 'status';
+export function Banner({
+  tone = "info",
+  title,
+  children,
+  actions,
+  live = true,
+}: BannerProps) {
+  const role = !live ? undefined : tone === "error" ? "alert" : "status";
   return (
     <div className={`${styles.banner} ${styles[tone]}`} role={role}>
       <Icon name={ICONS[tone]} size={18} className={styles.icon} />
