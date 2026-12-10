@@ -5,10 +5,6 @@ import { PendingActionProvider } from "../features/content/publishing/pendingAct
 import { MockServerProvider } from "../mocks/MockServerContext";
 import type { MockServer } from "../mocks/server";
 
-/**
- * All app-wide providers. The Apollo client and mock server are injected (not imported
- * singletons) so each test gets an isolated cache and backend.
- */
 export function AppProviders({
   client,
   server,

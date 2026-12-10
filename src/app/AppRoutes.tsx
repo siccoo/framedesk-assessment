@@ -7,13 +7,6 @@ import { WorkspaceLayout } from "../features/workspaces/WorkspaceLayout";
 import { WORKSPACES_QUERY } from "../graphql/operations";
 import { classifyError } from "../lib/errors";
 
-/**
- * URL structure — the workspace is part of every path, which makes it the single source
- * of truth for "current workspace" and keeps deep links/back button workspace-correct.
- *
- *   /w/:workspaceId                       content library (filters in query string)
- *   /w/:workspaceId/content/:contentId    content detail
- */
 export function AppRoutes() {
   return (
     <Routes>
