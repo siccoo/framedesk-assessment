@@ -1,8 +1,8 @@
-import { useQuery } from '@apollo/client';
-import { PERMISSIONS_QUERY } from '../../graphql/operations';
-import type { Capabilities, Role } from '../../graphql/types';
-import { useOnWindowFocus } from '../../lib/hooks';
-import { useOptionalMockServer } from '../../mocks/MockServerContext';
+import { useQuery } from "@apollo/client";
+import { PERMISSIONS_QUERY } from "../../graphql/operations";
+import type { Capabilities, Role } from "../../graphql/types";
+import { useOnWindowFocus } from "../../lib/hooks";
+import { useOptionalMockServer } from "../../mocks/MockServerContext";
 
 /** How often permissions are revalidated in the background. */
 export const PERMISSIONS_POLL_MS = 15_000;
@@ -42,14 +42,17 @@ export function usePermissions(workspaceId: string): PermissionsState {
   const server = useOptionalMockServer();
   const { data, refetch } = useQuery(PERMISSIONS_QUERY, {
     variables: { workspaceId },
-    fetchPolicy: 'cache-and-network',
-    nextFetchPolicy: 'cache-first',
+    fetchPolicy: "cache-and-network",
+    nextFetchPolicy: "cache-first",
     pollInterval: PERMISSIONS_POLL_MS,
   });
   useOnWindowFocus(() => void refetch().catch(() => undefined));
 
   // Defence in depth: only trust a result that belongs to the workspace being viewed.
-  const perms = data?.workspacePermissions.workspaceId === workspaceId ? data.workspacePermissions : null;
+  const perms =
+    data?.workspacePermissions.workspaceId === workspaceId
+      ? data.workspacePermissions
+      : null;
   const bypassed = !!server?.settings.bypassClientGuards;
 
   const capabilities: Capabilities = bypassed
@@ -63,5 +66,10 @@ export function usePermissions(workspaceId: string): PermissionsState {
         }
       : DENY_ALL; // unknown ⇒ deny until the server answers
 
-  return { ...capabilities, role: perms?.role ?? null, resolved: perms !== null, bypassed };
+  return {
+    ...capabilities,
+    role: perms?.role ?? null,
+    resolved: perms !== null,
+    bypassed,
+  };
 }

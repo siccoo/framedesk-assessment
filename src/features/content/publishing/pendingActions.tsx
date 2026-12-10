@@ -1,5 +1,11 @@
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
-import type { StatusAction } from '../eligibility';
+import {
+  createContext,
+  useContext,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import type { StatusAction } from "../eligibility";
 
 /**
  * Local UI state for in-flight / uncertain status changes, keyed by `${workspaceId}:${contentId}`.
@@ -11,13 +17,13 @@ import type { StatusAction } from '../eligibility';
  */
 export type PendingPhase =
   /** Request sent, waiting for the response. */
-  | 'submitting'
+  | "submitting"
   /** Transport failed; re-reading server state to learn the real outcome. */
-  | 'verifying'
+  | "verifying"
   /** Couldn't reach the server to verify. True state unknown. */
-  | 'unconfirmed'
+  | "unconfirmed"
   /** Verified: the server did not apply the change. Safe to retry with the same key. */
-  | 'not-applied';
+  | "not-applied";
 
 export interface PendingStatusChange {
   action: StatusAction;
@@ -55,18 +61,34 @@ export class PendingActionStore {
 
 const PendingActionContext = createContext<PendingActionStore | null>(null);
 
-export function PendingActionProvider({ store, children }: { store?: PendingActionStore; children: ReactNode }) {
+export function PendingActionProvider({
+  store,
+  children,
+}: {
+  store?: PendingActionStore;
+  children: ReactNode;
+}) {
   const [instance] = useState(() => store ?? new PendingActionStore());
-  return <PendingActionContext.Provider value={instance}>{children}</PendingActionContext.Provider>;
+  return (
+    <PendingActionContext.Provider value={instance}>
+      {children}
+    </PendingActionContext.Provider>
+  );
 }
 
 export function usePendingActionStore(): PendingActionStore {
   const store = useContext(PendingActionContext);
-  if (!store) throw new Error('usePendingActionStore must be used inside <PendingActionProvider>');
+  if (!store)
+    throw new Error(
+      "usePendingActionStore must be used inside <PendingActionProvider>",
+    );
   return store;
 }
 
-export function usePendingStatusChange(workspaceId: string, contentId: string): PendingStatusChange | undefined {
+export function usePendingStatusChange(
+  workspaceId: string,
+  contentId: string,
+): PendingStatusChange | undefined {
   const store = usePendingActionStore();
   const key = PendingActionStore.key(workspaceId, contentId);
   return useSyncExternalStore(store.subscribe, () => store.get(key));

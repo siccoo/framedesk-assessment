@@ -1,5 +1,10 @@
-import type { ContentFilter, ContentType, PublicationStatus, Visibility } from '../../graphql/types';
-import { CONTENT_TYPES, STATUSES, VISIBILITIES } from './labels';
+import type {
+  ContentFilter,
+  ContentType,
+  PublicationStatus,
+  Visibility,
+} from "../../graphql/types";
+import { CONTENT_TYPES, STATUSES, VISIBILITIES } from "./labels";
 
 /**
  * Filters live in the URL (?q=&type=&status=&visibility=): shareable, survive reloads and
@@ -12,25 +17,30 @@ export interface ListFilters {
   visibility: Visibility | null;
 }
 
-function pick<T extends string>(value: string | null, allowed: readonly T[]): T | null {
-  return value && (allowed as readonly string[]).includes(value) ? (value as T) : null;
+function pick<T extends string>(
+  value: string | null,
+  allowed: readonly T[],
+): T | null {
+  return value && (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : null;
 }
 
 export function parseFilters(params: URLSearchParams): ListFilters {
   return {
-    search: params.get('q') ?? '',
-    type: pick(params.get('type'), CONTENT_TYPES),
-    status: pick(params.get('status'), STATUSES),
-    visibility: pick(params.get('visibility'), VISIBILITIES),
+    search: params.get("q") ?? "",
+    type: pick(params.get("type"), CONTENT_TYPES),
+    status: pick(params.get("status"), STATUSES),
+    visibility: pick(params.get("visibility"), VISIBILITIES),
   };
 }
 
 export function filtersToParams(filters: ListFilters): URLSearchParams {
   const params = new URLSearchParams();
-  if (filters.search.trim()) params.set('q', filters.search.trim());
-  if (filters.type) params.set('type', filters.type);
-  if (filters.status) params.set('status', filters.status);
-  if (filters.visibility) params.set('visibility', filters.visibility);
+  if (filters.search.trim()) params.set("q", filters.search.trim());
+  if (filters.type) params.set("type", filters.type);
+  if (filters.status) params.set("status", filters.status);
+  if (filters.visibility) params.set("visibility", filters.visibility);
   return params;
 }
 
@@ -45,5 +55,10 @@ export function toGraphQLFilter(filters: ListFilters): ContentFilter {
 }
 
 export function hasActiveFilters(filters: ListFilters): boolean {
-  return !!(filters.search.trim() || filters.type || filters.status || filters.visibility);
+  return !!(
+    filters.search.trim() ||
+    filters.type ||
+    filters.status ||
+    filters.visibility
+  );
 }

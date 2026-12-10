@@ -1,10 +1,15 @@
-import { Link, useLocation } from 'react-router-dom';
-import type { ContentSummary } from '../../../graphql/types';
-import { formatDateTime } from '../../../lib/format';
-import { ProcessingIndicator, StatusBadge, TypeLabel, VisibilityLabel } from '../components/ContentBadges';
-import { Thumbnail } from '../components/Thumbnail';
-import { usePendingStatusChange } from '../publishing/pendingActions';
-import styles from './ContentList.module.css';
+import { Link, useLocation } from "react-router-dom";
+import type { ContentSummary } from "../../../graphql/types";
+import { formatDateTime } from "../../../lib/format";
+import {
+  ProcessingIndicator,
+  StatusBadge,
+  TypeLabel,
+  VisibilityLabel,
+} from "../components/ContentBadges";
+import { Thumbnail } from "../components/Thumbnail";
+import { usePendingStatusChange } from "../publishing/pendingActions";
+import styles from "./ContentList.module.css";
 
 interface ContentTableProps {
   items: ContentSummary[];
@@ -12,14 +17,10 @@ interface ContentTableProps {
   stale?: boolean;
 }
 
-/**
- * Semantic table on wide screens; each row restyles to a card on narrow screens (CSS only),
- * so there is a single DOM for assistive tech. The title link stretches over the row.
- */
 export function ContentTable({ items, stale = false }: ContentTableProps) {
   return (
     <div className={styles.tableWrap} aria-busy={stale || undefined}>
-      <table className={`${styles.table} ${stale ? styles.stale : ''}`}>
+      <table className={`${styles.table} ${stale ? styles.stale : ""}`}>
         <thead>
           <tr>
             <th scope="col">Content</th>
@@ -83,8 +84,11 @@ export function ContentTableSkeleton({ rows = 6 }: { rows?: number }) {
         <div key={i} className={styles.skeletonRow}>
           <span className={`${styles.shimmer} ${styles.skThumb}`} />
           <span className={styles.skLines}>
-            <span className={styles.shimmer} style={{ width: `${55 + ((i * 17) % 30)}%` }} />
-            <span className={styles.shimmer} style={{ width: '22%' }} />
+            <span
+              className={styles.shimmer}
+              style={{ width: `${55 + ((i * 17) % 30)}%` }}
+            />
+            <span className={styles.shimmer} style={{ width: "22%" }} />
           </span>
           <span className={`${styles.shimmer} ${styles.skPill}`} />
           <span className={`${styles.shimmer} ${styles.skPill}`} />

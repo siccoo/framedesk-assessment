@@ -1,17 +1,26 @@
-import { useQuery } from '@apollo/client';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Banner } from '../../../components/Banner';
-import { Button } from '../../../components/Button';
-import { ErrorState, StateView } from '../../../components/StateView';
-import { WORKSPACE_CONTENT_QUERY, type WorkspaceContentData } from '../../../graphql/operations';
-import { classifyError, hasErrorCode } from '../../../lib/errors';
-import { useDebouncedValue } from '../../../lib/hooks';
-import { useCurrentWorkspace } from '../../workspaces/WorkspaceContext';
-import { filtersToParams, hasActiveFilters, parseFilters, toGraphQLFilter, type ListFilters } from '../filters';
-import { ContentFilters } from './ContentFilters';
-import { ContentTable, ContentTableSkeleton } from './ContentTable';
-import styles from './ContentList.module.css';
+import { useQuery } from "@apollo/client";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Banner } from "../../../components/Banner";
+import { Button } from "../../../components/Button";
+import { ErrorState, StateView } from "../../../components/StateView";
+import {
+  WORKSPACE_CONTENT_QUERY,
+  type WorkspaceContentData,
+} from "../../../graphql/operations";
+import { classifyError, hasErrorCode } from "../../../lib/errors";
+import { useDebouncedValue } from "../../../lib/hooks";
+import { useCurrentWorkspace } from "../../workspaces/WorkspaceContext";
+import {
+  filtersToParams,
+  hasActiveFilters,
+  parseFilters,
+  toGraphQLFilter,
+  type ListFilters,
+} from "../filters";
+import { ContentFilters } from "./ContentFilters";
+import { ContentTable, ContentTableSkeleton } from "./ContentTable";
+import styles from "./ContentList.module.css";
 
 export function ContentListPage() {
   const workspace = useCurrentWorkspace();
@@ -30,43 +39,61 @@ export function ContentListPage() {
   // navigation can't be overwritten by a stale draft.
   useEffect(() => {
     if (debouncedSearch.trim() === urlSearch.current.trim()) return;
-    setSearchParams((prev) => filtersToParams({ ...parseFilters(prev), search: debouncedSearch }), { replace: true });
+    setSearchParams(
+      (prev) =>
+        filtersToParams({ ...parseFilters(prev), search: debouncedSearch }),
+      { replace: true },
+    );
   }, [debouncedSearch, setSearchParams]);
 
   // External URL changes (back/forward, clear) flow back into the input.
   useEffect(() => {
-    setSearchDraft((draft) => (draft.trim() === filters.search ? draft : filters.search));
+    setSearchDraft((draft) =>
+      draft.trim() === filters.search ? draft : filters.search,
+    );
   }, [filters.search]);
 
   const updateFilters = useCallback(
-    (patch: Partial<ListFilters>) => setSearchParams((prev) => filtersToParams({ ...parseFilters(prev), ...patch })),
+    (patch: Partial<ListFilters>) =>
+      setSearchParams((prev) =>
+        filtersToParams({ ...parseFilters(prev), ...patch }),
+      ),
     [setSearchParams],
   );
 
   const clearFilters = useCallback(() => {
-    setSearchDraft('');
+    setSearchDraft("");
     setSearchParams(new URLSearchParams());
   }, [setSearchParams]);
 
   /* --- server state --- */
-  const variables = useMemo(() => ({ workspaceId, filter: toGraphQLFilter(filters) }), [workspaceId, filters]);
-  const { data, previousData, loading, error, refetch } = useQuery(WORKSPACE_CONTENT_QUERY, {
-    variables,
-    fetchPolicy: 'cache-and-network',
-    notifyOnNetworkStatusChange: true,
-  });
+  const variables = useMemo(
+    () => ({ workspaceId, filter: toGraphQLFilter(filters) }),
+    [workspaceId, filters],
+  );
+  const { data, previousData, loading, error, refetch } = useQuery(
+    WORKSPACE_CONTENT_QUERY,
+    {
+      variables,
+      fetchPolicy: "cache-and-network",
+      notifyOnNetworkStatusChange: true,
+    },
+  );
 
   // Only accept connections that belong to this workspace (defence in depth: the route is
   // also keyed by workspace, so a late response from another workspace can never land here).
   const forWorkspace = (d: WorkspaceContentData | undefined) =>
-    d?.workspaceContent && d.workspaceContent.workspaceId === workspaceId ? d.workspaceContent : null;
+    d?.workspaceContent && d.workspaceContent.workspaceId === workspaceId
+      ? d.workspaceContent
+      : null;
 
   const current = forWorkspace(data);
   // While a new filter loads, keep showing the previous rows (dimmed) instead of a skeleton flash.
   const connection = current ?? (loading ? forWorkspace(previousData) : null);
   const showingPrevious = !current && !!connection;
 
-  const partialThumbnails = !!current && hasErrorCode(error, 'UPSTREAM_UNAVAILABLE');
+  const partialThumbnails =
+    !!current && hasErrorCode(error, "UPSTREAM_UNAVAILABLE");
   const refreshFailed = !!current && !!error?.networkError;
   const active = hasActiveFilters(filters);
 
@@ -79,9 +106,12 @@ export function ContentListPage() {
         </div>
         {connection && (
           <p className={styles.count} role="status">
-            {loading && <span className="visually-hidden">Updating results. </span>}
-            {connection.totalCount} {connection.totalCount === 1 ? 'item' : 'items'}
-            {active ? ' match' : ''}
+            {loading && (
+              <span className="visually-hidden">Updating results. </span>
+            )}
+            {connection.totalCount}{" "}
+            {connection.totalCount === 1 ? "item" : "items"}
+            {active ? " match" : ""}
           </p>
         )}
       </header>
@@ -97,14 +127,23 @@ export function ContentListPage() {
 
       {partialThumbnails && (
         <Banner tone="warning" title="Some thumbnails couldn’t be loaded">
-          The media service is degraded. Content details are up to date; affected items show a placeholder.
+          The media service is degraded. Content details are up to date;
+          affected items show a placeholder.
         </Banner>
       )}
       {refreshFailed && (
         <Banner
           tone="warning"
           title="Showing saved results"
-          actions={<Button size="sm" icon="refresh" onClick={() => void refetch().catch(() => undefined)}>Retry</Button>}
+          actions={
+            <Button
+              size="sm"
+              icon="refresh"
+              onClick={() => void refetch().catch(() => undefined)}
+            >
+              Retry
+            </Button>
+          }
         >
           We couldn’t refresh this list. What you see may be out of date.
         </Banner>
@@ -122,7 +161,11 @@ export function ContentListPage() {
               action={<Button onClick={clearFilters}>Clear filters</Button>}
             />
           ) : (
-            <StateView icon="inbox" title="No content yet" description="Uploaded media for this workspace will appear here." />
+            <StateView
+              icon="inbox"
+              title="No content yet"
+              description="Uploaded media for this workspace will appear here."
+            />
           )
         ) : error && !loading ? (
           <ErrorState
@@ -132,7 +175,9 @@ export function ContentListPage() {
           />
         ) : (
           <>
-            <span className="visually-hidden" role="status">Loading content…</span>
+            <span className="visually-hidden" role="status">
+              Loading content…
+            </span>
             <ContentTableSkeleton />
           </>
         )}
