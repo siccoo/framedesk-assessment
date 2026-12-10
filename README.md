@@ -173,4 +173,8 @@ The integration tests render the **real app**: routes, Apollo cache, mock link a
 
 ## AI-assisted development disclosure
 
-This project was built with substantial AI assistance (Claude Code), with the AI writing most of the code. I directed the requirements, reviewed the architecture and verified the behaviour. Every failure scenario was exercised in the browser and by the automated tests, and I can explain and modify any part of the code.
+I used AI for this one, since the brief allows it. I gave the full brief to Claude Code and it wrote most of the project: the app itself, the mock GraphQL backend, the tests and this README. It also came up with the architecture I've described above.
+
+My part was steering it, formatting the code with Prettier, putting the repo on GitHub and getting the Vercel deployment set up (I had Claude handle the deploy and the GitHub connection).
+
+To make sure it all works, I had Claude run the full test suite (all 26 tests pass) and go through scenarios A–D in a browser on the live site.
