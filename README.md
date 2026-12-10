@@ -3,6 +3,8 @@
 A content management interface for a fictional media SaaS, built for the Circo Senior Frontend Engineer assessment.
 It covers two workspaces, role-based permissions and a mocked GraphQL backend. It also handles four production failure scenarios, and you can reproduce each one from the UI.
 
+**Live preview:** https://framedesk-ivory.vercel.app
+
 **Stack:** React 18, TypeScript (strict), Apollo Client 3, GraphQL (schema executed in the browser with `@graphql-tools/schema`), React Router 6, CSS Modules, Vitest with Testing Library.
 
 ---
@@ -167,7 +169,7 @@ The integration tests render the **real app**: routes, Apollo cache, mock link a
 - **Permission changes are detected by polling, focus and rejection**, not pushed. A production system would add a subscription.
 - Not implemented: unsaved-changes navigation guard, confirmation dialog for unpublish, bulk actions, browser end-to-end and visual regression tests (the integration tests run in jsdom), and a lint config.
 - The Scenario Lab ships in the build for review convenience (disable with `VITE_SCENARIO_LAB=false`).
-- **Deployed preview:** not included; see [Deploying a preview](#deploying-a-preview).
+- **Deployed preview:** https://framedesk-ivory.vercel.app. The mock backend runs in each visitor's browser, so state resets on reload and is never shared between reviewers.
 
 ## AI-assisted development disclosure
 
