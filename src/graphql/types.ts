@@ -1,17 +1,11 @@
-/**
- * TypeScript mirrors of the GraphQL schema (src/graphql/schema.ts).
- * Hand-written to keep the toolchain small; in a real project these would be generated
- * with GraphQL Code Generator from the same SDL.
- */
-
-export type Role = 'OWNER' | 'EDITOR' | 'VIEWER';
-export type ContentType = 'VIDEO' | 'ARTICLE' | 'PODCAST' | 'GALLERY';
-export type PublicationStatus = 'DRAFT' | 'PUBLISHED' | 'UNPUBLISHED';
-export type Visibility = 'PUBLIC' | 'UNLISTED' | 'PRIVATE';
-export type ProcessingState = 'PROCESSING' | 'READY' | 'FAILED';
+export type Role = "OWNER" | "EDITOR" | "VIEWER";
+export type ContentType = "VIDEO" | "ARTICLE" | "PODCAST" | "GALLERY";
+export type PublicationStatus = "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
+export type Visibility = "PUBLIC" | "UNLISTED" | "PRIVATE";
+export type ProcessingState = "PROCESSING" | "READY" | "FAILED";
 
 export interface Workspace {
-  __typename?: 'Workspace';
+  __typename?: "Workspace";
   id: string;
   name: string;
   plan: string;
@@ -25,13 +19,13 @@ export interface Capabilities {
 }
 
 export interface WorkspacePermissions extends Capabilities {
-  __typename?: 'WorkspacePermissions';
+  __typename?: "WorkspacePermissions";
   workspaceId: string;
   role: Role;
 }
 
 export interface ProcessingInfo {
-  __typename?: 'ProcessingInfo';
+  __typename?: "ProcessingInfo";
   state: ProcessingState;
   progress: number | null;
   message: string | null;
@@ -39,7 +33,7 @@ export interface ProcessingInfo {
 
 /** Fields selected by list views (ContentSummaryFields fragment). */
 export interface ContentSummary {
-  __typename?: 'ContentItem';
+  __typename?: "ContentItem";
   id: string;
   workspaceId: string;
   title: string;
@@ -62,7 +56,7 @@ export interface ContentDetail extends ContentSummary {
 }
 
 export interface ContentConnection {
-  __typename?: 'ContentConnection';
+  __typename?: "ContentConnection";
   workspaceId: string;
   totalCount: number;
   items: ContentSummary[];
@@ -87,10 +81,10 @@ export interface UpdateContentMetadataInput {
 
 /** Stable error codes returned in `extensions.code`. */
 export type DomainErrorCode =
-  | 'FORBIDDEN'
-  | 'CONTENT_NOT_READY'
-  | 'CONFLICT'
-  | 'NOT_FOUND'
-  | 'BAD_USER_INPUT'
-  | 'INVALID_STATE'
-  | 'UPSTREAM_UNAVAILABLE';
+  | "FORBIDDEN"
+  | "CONTENT_NOT_READY"
+  | "CONFLICT"
+  | "NOT_FOUND"
+  | "BAD_USER_INPUT"
+  | "INVALID_STATE"
+  | "UPSTREAM_UNAVAILABLE";

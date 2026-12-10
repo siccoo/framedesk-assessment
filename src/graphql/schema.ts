@@ -1,18 +1,3 @@
-/**
- * The GraphQL contract shared by the mock backend and the client.
- *
- * Design notes:
- * - Workspace-scoped queries/mutations always take an explicit `workspaceId`. The server
- *   scopes every lookup to it, so an ID from another workspace resolves as NOT_FOUND.
- * - Capabilities (canPublish, …) are computed by the server from the role. The client
- *   renders from capabilities, never from the role name, so the permission matrix lives
- *   in exactly one place (the backend).
- * - `thumbnailUrl` is nullable because it is served by a separate media service that can
- *   be degraded; this is what produces partial responses (data + errors).
- * - Domain failures are GraphQL errors with a stable `extensions.code`
- *   (FORBIDDEN, CONTENT_NOT_READY, CONFLICT, NOT_FOUND, BAD_USER_INPUT, INVALID_STATE).
- * - Status mutations take an `idempotencyKey` so retries after an uncertain outcome are safe.
- */
 export const typeDefs = /* GraphQL */ `
   enum Role {
     OWNER
@@ -113,13 +98,20 @@ export const typeDefs = /* GraphQL */ `
   type Query {
     workspaces: [Workspace!]!
     workspacePermissions(workspaceId: ID!): WorkspacePermissions!
-    workspaceContent(workspaceId: ID!, filter: ContentFilter): ContentConnection!
+    workspaceContent(
+      workspaceId: ID!
+      filter: ContentFilter
+    ): ContentConnection!
     content(workspaceId: ID!, id: ID!): ContentItem
   }
 
   type Mutation {
     updateContentMetadata(input: UpdateContentMetadataInput!): ContentItem!
     publishContent(workspaceId: ID!, id: ID!, idempotencyKey: ID!): ContentItem!
-    unpublishContent(workspaceId: ID!, id: ID!, idempotencyKey: ID!): ContentItem!
+    unpublishContent(
+      workspaceId: ID!
+      id: ID!
+      idempotencyKey: ID!
+    ): ContentItem!
   }
 `;
